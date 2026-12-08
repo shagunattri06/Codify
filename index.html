@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codify — Think. Code. Solve.</title>
+<meta name="description" content="Codify is a coding platform for practicing problems, competing in contests, and growing as an engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="frontend/style.css">
+</head>
+<body>
+
+<!-- ============ SKIP LINK ============ -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" aria-label="Codify home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-node"></span>
+        <span class="brand-branch brand-branch--left"></span>
+        <span class="brand-branch brand-branch--right"></span>
+      </span>
+      <span class="brand-name">Codify</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#problems">Problems</a>
+      <a href="#contests">Contests</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#discuss">Discuss</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="search-trigger" id="searchTrigger" aria-label="Search Codify" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <a href="frontend/signin.html" class="btn btn-ghost nav-signin" id="navSignIn">Sign In</a>
+
+      <div class="user-menu" id="userMenu" hidden>
+        <button class="avatar" id="avatarBtn" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false">JS</button>
+        <div class="user-dropdown" id="userDropdown">
+          <p class="user-dropdown-name" id="userDropdownName">—</p>
+          <p class="user-dropdown-email" id="userDropdownEmail">—</p>
+          <a href="#dashboard" class="user-dropdown-link" id="dropdownDashboard">Dashboard</a>
+          <button class="user-dropdown-link user-dropdown-signout" id="signOutBtn">Sign out</button>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#problems">Problems</a>
+    <a href="#contests">Contests</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#discuss">Discuss</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="signin.html" class="btn btn-primary" id="mobileAuthAction">Sign In</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" id="heroEyebrow">A calmer place to get good at this</p>
+        <h1 class="hero-title">
+          <span class="reveal" style="--d:0">Think.</span>
+          <span class="reveal" style="--d:1">Code.</span>
+          <span class="reveal accent-text" style="--d:2">Solve.</span>
+        </h1>
+        <p class="hero-desc reveal" style="--d:3">
+          Codify is a focused workspace for practicing real problems, reasoning through
+          trade-offs, and shipping solutions you actually understand — not just memorize.
+        </p>
+        <div class="hero-actions reveal" style="--d:4">
+          <a href="#problems" class="btn btn-primary">Start Solving</a>
+          <a href="#problems" class="btn btn-ghost">Explore Problems</a>
+        </div>
+        <div class="hero-stats reveal" style="--d:5">
+          <div><strong data-count="3200">0</strong><span>Problems</span></div>
+          <div><strong data-count="480000">0</strong><span>Engineers</span></div>
+          <div><strong data-count="60">0</strong><span>Languages</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="constellation">
+          <div class="const-core">
+            <span class="brand-mark brand-mark--lg">
+              <span class="brand-node"></span>
+              <span class="brand-branch brand-branch--left"></span>
+              <span class="brand-branch brand-branch--right"></span>
+            </span>
+          </div>
+
+          <svg class="const-lines" viewBox="0 0 560 560" preserveAspectRatio="xMidYMid meet">
+            <line x1="280" y1="280" x2="90"  y2="120" />
+            <line x1="280" y1="280" x2="470" y2="95" />
+            <line x1="280" y1="280" x2="80"  y2="400" />
+            <line x1="280" y1="280" x2="480" y2="430" />
+            <line x1="280" y1="280" x2="280" y2="60" />
+            <line x1="280" y1="280" x2="280" y2="500" />
+          </svg>
+
+          <div class="const-node n1" style="--x:90px; --y:120px;" tabindex="0"><code>func solve()</code></div>
+          <div class="const-node n2" style="--x:470px; --y:95px;" tabindex="0"><code>O(n log n)</code></div>
+          <div class="const-node n3" style="--x:80px; --y:400px;" tabindex="0"><code>{ }</code></div>
+          <div class="const-node n4" style="--x:480px; --y:430px;" tabindex="0"><code>if (ok)</code></div>
+          <div class="const-node n5" style="--x:280px; --y:60px;" tabindex="0"><code>return</code></div>
+          <div class="const-node n6" style="--x:280px; --y:500px;" tabindex="0"><code>test ✓</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ PROBLEM EXPLORER ============ -->
+  <section class="section" id="problems">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Practice</p>
+        <h2>Problems worth solving</h2>
+        <p class="section-desc">Filter by difficulty, topic, or status, then jump straight into a real workspace.</p>
+      </div>
+
+      <div class="problem-toolbar">
+        <div class="field-search">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input type="text" id="problemSearch" placeholder="Search problems..." aria-label="Search problems">
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by difficulty">
+          <button class="chip is-active" data-filter="difficulty" data-value="all">All</button>
+          <button class="chip" data-filter="difficulty" data-value="Easy">Easy</button>
+          <button class="chip" data-filter="difficulty" data-value="Medium">Medium</button>
+          <button class="chip" data-filter="difficulty" data-value="Hard">Hard</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by status">
+          <button class="chip is-active" data-filter="status" data-value="all">Any status</button>
+          <button class="chip" data-filter="status" data-value="Solved">Solved</button>
+          <button class="chip" data-filter="status" data-value="Unsolved">Unsolved</button>
+        </div>
+        <select class="topic-select" id="topicSelect" aria-label="Filter by topic">
+          <option value="all">All topics</option>
+          <option value="Array">Array</option>
+          <option value="String">String</option>
+          <option value="Hash Map">Hash Map</option>
+          <option value="Dynamic Programming">Dynamic Programming</option>
+          <option value="Tree">Tree</option>
+          <option value="Stack">Stack</option>
+          <option value="Design">Design</option>
+        </select>
+      </div>
+
+      <div class="problem-grid" id="problemGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ WORKSPACE ============ -->
+  <section class="section section--dark" id="workspace">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Workspace</p>
+        <h2 id="workspaceTitle">01 · Two Sum</h2>
+        <p class="section-desc">A real look at solving a problem end to end — pick a problem above to load it here.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="ws-panel ws-problem">
+          <div class="ws-problem-head">
+            <h3 id="wsProblemTitle">Two Sum</h3>
+            <span class="badge badge-easy" id="wsDifficulty">Easy</span>
+          </div>
+          <div class="ws-topics" id="wsTopics">
+            <span class="tag">Array</span><span class="tag">Hash Map</span>
+          </div>
+          <p id="wsDescription">
+            Given an array of integers <code>nums</code> and an integer <code>target</code>,
+            return the indices of the two numbers that add up to <code>target</code>.
+            Assume exactly one solution exists, and you may not use the same element twice.
+          </p>
+
+          <div class="ws-example">
+            <p class="ws-label">Example 1</p>
+            <pre>Input:  nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: nums[0] + nums[1] == 9</pre>
+          </div>
+          <div class="ws-example">
+            <p class="ws-label">Example 2</p>
+            <pre>Input:  nums = [3,2,4], target = 6
+Output: [1,2]</pre>
+          </div>
+
+          <div class="ws-constraints">
+            <p class="ws-label">Constraints</p>
+            <ul>
+              <li>2 ≤ nums.length ≤ 10⁴</li>
+              <li>-10⁹ ≤ nums[i] ≤ 10⁹</li>
+              <li>Only one valid answer exists</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ws-panel ws-editor-wrap">
+          <div class="editor-toolbar">
+            <select class="lang-select" id="langSelect" aria-label="Select language">
+              <option value="java" selected>Java</option>
+              <option value="python">Python</option>
+              <option value="cpp">C++</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+            <div class="editor-toolbar-actions">
+              <button class="icon-btn" aria-label="Reset code" id="resetCode" title="Reset code">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M13.5 2.5V6H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="editor" id="editor">
+            <div class="editor-lines" id="editorLines" aria-hidden="true"></div>
+            <textarea class="editor-code" id="editorCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <button class="btn btn-ghost" id="runBtn">Run</button>
+            <button class="btn btn-primary" id="submitBtn">Submit</button>
+          </div>
+
+          <div class="result-panel" id="resultPanel" aria-live="polite">
+            <p class="result-placeholder">Run your code to see test results here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="section" id="dashboard">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Your progress</p>
+        <h2>Dashboard</h2>
+        <p class="section-desc">A quiet, honest picture of how you're actually doing.</p>
+      </div>
+
+      <div id="dashboardContent" hidden>
+        <div class="dash-grid">
+          <div class="card dash-card dash-stats">
+            <p class="ws-label">Problems solved</p>
+            <strong class="dash-big" id="statSolved" data-count="0">0</strong>
+            <div class="dash-breakdown">
+              <div><span class="dot dot-easy"></span>Easy <strong id="statEasy" data-count="0">0</strong></div>
+              <div><span class="dot dot-medium"></span>Medium <strong id="statMedium" data-count="0">0</strong></div>
+              <div><span class="dot dot-hard"></span>Hard <strong id="statHard" data-count="0">0</strong></div>
+            </div>
+          </div>
+
+          <div class="card dash-card dash-streak">
+            <p class="ws-label">Current streak</p>
+            <strong class="dash-big accent-text" id="statStreak" data-count="0">0</strong>
+            <span class="streak-caption">day streak</span>
+          </div>
+
+          <div class="card dash-card dash-activity">
+            <div class="dash-activity-head">
+              <p class="ws-label">Coding activity</p>
+              <span class="ws-label" id="activityTooltip">Hover a day</span>
+            </div>
+            <div class="activity-grid" id="activityGrid"></div>
+          </div>
+        </div>
+
+        <div class="card submissions-card">
+          <p class="ws-label">Recent submissions</p>
+          <div class="table-wrap">
+            <table class="submissions-table">
+              <thead>
+                <tr><th>Problem</th><th>Language</th><th>Status</th><th>Runtime</th><th>Date</th></tr>
+              </thead>
+              <tbody id="submissionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card dash-empty" id="dashboardEmpty">
+        <p class="ws-label">No account signed in</p>
+        <h3>Sign in to see your dashboard</h3>
+        <p class="section-desc">Create a free account or use the demo login to see your real stats, activity, and submissions populate here.</p>
+        <a href="signin.html" class="btn btn-primary">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="section section--dark" id="leaderboard">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Standings</p>
+        <h2>Leaderboard</h2>
+        <p class="section-desc">Ranked by problems solved and contest performance this season.</p>
+      </div>
+
+      <div class="card leaderboard-card">
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr><th>Rank</th><th>User</th><th>Solved</th><th>Points</th><th>Streak</th></tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTESTS ============ -->
+  <section class="section" id="contests">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Compete</p>
+        <h2>Contests</h2>
+        <p class="section-desc">Timed rounds to test what you know under pressure.</p>
+      </div>
+
+      <div class="contest-grid" id="contestGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ DISCUSS ============ -->
+  <section class="section section--dark" id="discuss">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Community</p>
+        <h2>Discuss</h2>
+        <p class="section-desc">Where solutions get better because someone asked a good question.</p>
+      </div>
+
+      <div class="discuss-list" id="discussList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="#home" class="brand brand--sm">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-node"></span>
+        <span class="brand-branch brand-branch--left"></span>
+        <span class="brand-branch brand-branch--right"></span>
+      </span>
+      <span class="brand-name">Codify</span>
+    </a>
+    <p class="footer-tag">Think. Code. Solve.</p>
+    <p class="footer-copy">A student systems-design project — not affiliated with any existing platform.</p>
+  </div>
+</footer>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Codify">
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Search Codify..." aria-label="Search Codify" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="frontend/script.js"></script>
+</body>
+</html>
